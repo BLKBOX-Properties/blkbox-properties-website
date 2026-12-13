@@ -71,3 +71,4 @@ footer .mark{color:var(--ink)}
 @media(max-width:760px){.lb figure{padding:56px 8px 24px}.lb-p,.lb-n{top:auto;bottom:8px;transform:none}}
 .lb button:focus:not(:focus-visible){outline:none}
 .lb:focus{outline:none}
+.loc{padding-block:clamp(32px,4vw,56px)}.loc .grid2{align-items:center}.loc p:last-child{margin-bottom:0}.loc h2{margin-bottom:.3em}
