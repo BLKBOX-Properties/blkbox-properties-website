@@ -70,3 +70,4 @@ footer .mark{color:var(--ink)}
 .lb-x{top:8px;right:8px}.lb-p{left:4px;top:50%;transform:translateY(-50%)}.lb-n{right:4px;top:50%;transform:translateY(-50%)}
 @media(max-width:760px){.lb figure{padding:56px 8px 24px}.lb-p,.lb-n{top:auto;bottom:8px;transform:none}}
 .lb button:focus:not(:focus-visible){outline:none}
+.lb:focus{outline:none}

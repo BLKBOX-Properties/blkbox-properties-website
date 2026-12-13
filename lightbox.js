@@ -1,10 +1,10 @@
 (()=>{const imgs=[...document.querySelectorAll('.gal img')];if(!imgs.length)return;
-const d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Render viewer');
+const d=document.createElement('dialog');d.className='lb';d.tabIndex=-1;d.setAttribute('aria-label','Render viewer');
 d.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous">‹</button><button class="lb-n" aria-label="Next">›</button>';
 document.body.append(d);const im=d.querySelector('img'),cap=d.querySelector('figcaption');let i=0;
 const show=k=>{i=(k+imgs.length)%imgs.length;const s=imgs[i];im.src=s.currentSrc||s.src;im.alt=s.alt;cap.textContent=(s.closest('figure')?.querySelector('figcaption')?.textContent||'')+'  ·  '+(i+1)+' / '+imgs.length};
 imgs.forEach((m,k)=>{m.tabIndex=0;m.setAttribute('role','button');m.style.cursor='zoom-in';
- const o=()=>{show(k);d.showModal();document.documentElement.style.overflow='hidden'};
+ const o=()=>{show(k);d.showModal();d.focus();document.documentElement.style.overflow='hidden'};
  m.addEventListener('click',o);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}})});
 d.addEventListener('close',()=>{document.documentElement.style.overflow='';imgs[i].focus()});
 d.querySelector('.lb-x').onclick=()=>d.close();d.querySelector('.lb-p').onclick=()=>show(i-1);d.querySelector('.lb-n').onclick=()=>show(i+1);
